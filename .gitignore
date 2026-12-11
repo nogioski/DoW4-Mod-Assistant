@@ -1,0 +1,10 @@
+# Build output
+bin/
+obj/
+dist/
+
+# IDE / OS clutter
+.vs/
+*.user
+*.suo
+Thumbs.db

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Builds a single, self-contained .exe for Windows 10/11 (.NET Framework 4.8 ships with Windows,
+       so players don't need to install anything). The BepInEx pack is embedded inside the .exe. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>DoW4-Mod-Assistant</AssemblyName>
+    <RootNamespace>Dow4Setup</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <Product>Dawn of War IV Mod Assistant</Product>
+    <Description>Installs BepInEx and manages mods for Dawn of War IV</Description>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <!-- To ship a newer BepInEx pack, replace payload\BepInExPack.zip and rebuild. -->
+    <EmbeddedResource Include="payload\BepInExPack.zip" LogicalName="BepInExPack.zip" />
+  </ItemGroup>
+
+</Project>
